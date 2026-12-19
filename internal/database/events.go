@@ -15,8 +15,8 @@ type Event struct {
 	OwnerId     int       `json:"ownerId" binding:"required"`
 	Name        string    `json:"name" binding:"required,min=3,max=44"`
 	Description string    `json:"description" binding:"required,min=10,max=400"`
-	Date        time.Time `json:"date" binding:"required, datetime=2006-01-02"`
-	Location    string    `json:"location" binding:"required, min=3"`
+	Date        time.Time `json:"date" binding:"required"`
+	Location    string    `json:"location" binding:"required,min=3"`
 }
 
 func (m *EventModel) Insert(event *Event) error {
